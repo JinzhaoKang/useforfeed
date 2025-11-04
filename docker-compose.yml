@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: feedback-mongodb
+    restart: always
+    ports:
+      - "27017:27017"
+    command: mongod --noauth
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - feedback-network
+
+  redis:
+    image: redis:7.2-alpine
+    container_name: feedback-redis
+    restart: always
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    networks:
+      - feedback-network
+
+volumes:
+  mongodb_data:
+  redis_data:
+
+networks:
+  feedback-network:
+    driver: bridge 
